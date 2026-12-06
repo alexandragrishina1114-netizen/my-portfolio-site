@@ -262,6 +262,13 @@ img { display: block; max-width: 100%; }
   object-fit: cover;
 }
 
+.project-card--healthtech .project-card-link { grid-template-rows: minmax(0, 1fr); }
+
+.project-card--featured.project-card--healthtech .project-image {
+  min-height: 0;
+  object-fit: contain;
+}
+
 .case-button {
   position: absolute;
   top: 42px;

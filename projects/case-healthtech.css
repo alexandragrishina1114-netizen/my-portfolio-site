@@ -1,0 +1,615 @@
+.healthtech-case {
+  background: #ececec;
+}
+
+.healthtech-page {
+  width: min(100rem, calc(100% - 4rem));
+  margin: 2rem auto 0;
+  padding: clamp(2rem, 4vw, 3.25rem);
+  border-radius: 1.25rem;
+  background: #fff;
+}
+
+.healthtech-hero,
+.healthtech-section,
+.healthtech-flow,
+.healthtech-analysis {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.68fr) minmax(0, 2fr);
+  gap: clamp(2.5rem, 4.5vw, 5rem);
+}
+
+.healthtech-hero {
+  align-items: stretch;
+}
+
+.healthtech-hero__info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5rem;
+}
+
+.healthtech-hero__back {
+  width: fit-content;
+  padding: 0.7rem 0.95rem;
+  border: 1px solid #d8d8d8;
+  border-radius: 999px;
+  color: #373737;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.healthtech-hero__back:hover,
+.healthtech-hero__back:focus-visible {
+  border-color: #5b55c8;
+  color: #5b55c8;
+}
+
+.healthtech-hero__back:focus-visible {
+  outline: 2px solid #5b55c8;
+  outline-offset: 3px;
+}
+
+.healthtech-hero__category,
+.healthtech-hero__description,
+.healthtech-hero__meta,
+.healthtech-hero__meta dt,
+.healthtech-hero__meta dd {
+  margin: 0;
+}
+
+.healthtech-hero__category {
+  color: #5b55c8;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.healthtech-hero h1 {
+  margin: 1rem 0 0;
+  font-size: clamp(1.8rem, 2.35vw, 2.8rem);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.healthtech-hero__description {
+  max-width: 19rem;
+  margin-top: 0.9rem;
+  color: #a5a5a5;
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+.healthtech-hero__meta {
+  margin-top: 1.5rem;
+  padding-top: 1.4rem;
+  display: grid;
+  gap: 1.1rem;
+  border-top: 1px solid #bfbfbf;
+}
+
+.healthtech-hero__meta dt {
+  margin-bottom: 0.2rem;
+  color: #5b55c8;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.healthtech-hero__meta dd {
+  color: #a5a5a5;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.healthtech-hero__image {
+  align-self: center;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 1rem;
+}
+
+.healthtech-section {
+  min-height: 36rem;
+  margin-top: clamp(5rem, 8vw, 8rem);
+  align-items: start;
+}
+
+.healthtech-section__index {
+  position: sticky;
+  top: 3rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.4rem;
+  padding: 0.25rem 0;
+  color: #aaa;
+  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.healthtech-section__index a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.healthtech-section__index a:hover,
+.healthtech-section__index a.is-current { color: #5b55c8; }
+
+.healthtech-section__index a:focus-visible {
+  outline: 2px solid #5b55c8;
+  outline-offset: 4px;
+}
+
+.healthtech-section__content {
+  min-width: 0;
+  max-width: 48rem;
+  color: #373737;
+}
+
+.healthtech-section__eyebrow {
+  margin: 0 0 1.6rem;
+  color: #aaa;
+  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.healthtech-section__content h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.55rem, 1.9vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.healthtech-section__content > p:not(.healthtech-section__eyebrow),
+.healthtech-section__more li {
+  margin: 0;
+  font-size: clamp(1.1rem, 1.55vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.48;
+}
+
+.healthtech-section__content > p + h2 {
+  margin-top: 2.75rem;
+}
+
+.healthtech-section__more {
+  margin-top: 2.75rem;
+}
+
+.healthtech-section__more summary {
+  width: fit-content;
+  color: #5b55c8;
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  list-style: none;
+}
+
+.healthtech-section__more summary::-webkit-details-marker { display: none; }
+
+.healthtech-section__more summary:focus-visible {
+  outline: 2px solid #5b55c8;
+  outline-offset: 4px;
+}
+
+.healthtech-section__more h2 { margin-top: 1.25rem; }
+
+.healthtech-section__more ol {
+  margin: 0;
+  padding-left: 1.45em;
+}
+
+.healthtech-flow {
+  margin-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+.healthtech-flow__content {
+  grid-column: 2;
+  min-width: 0;
+  max-width: 48rem;
+}
+
+.healthtech-flow h2 {
+  margin: 0 0 1.2rem;
+  font-size: clamp(1.55rem, 1.9vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.healthtech-flow__intro {
+  max-width: 38rem;
+  margin: 0;
+  font-size: clamp(1.1rem, 1.55vw, 1.5rem);
+  line-height: 1.48;
+}
+
+.healthtech-flow__diagram {
+  width: 100%;
+  margin-top: 3rem;
+  color: #373737;
+  text-align: center;
+}
+
+.healthtech-flow__sources {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
+}
+
+.healthtech-flow__source {
+  min-height: 6.875rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  border: 2px solid #dcd7f0;
+  border-radius: 0.75rem;
+  background: #f5f4fa;
+}
+
+.healthtech-flow__source strong {
+  font-size: clamp(1rem, 1.55vw, 1.4rem);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.healthtech-flow__source span {
+  color: #77718d;
+  font-size: clamp(0.8rem, 1.12vw, 1rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.healthtech-flow__join {
+  display: block;
+  width: 100%;
+  height: 4.5rem;
+  overflow: visible;
+}
+
+.healthtech-flow__join path {
+  fill: none;
+  stroke: #998bd1;
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.healthtech-flow__booking {
+  width: min(45%, 22.5rem);
+  min-height: 4.25rem;
+  margin: 0 auto;
+  padding: 0.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: #6254c1;
+  color: #fff;
+  font-size: clamp(1.05rem, 1.45vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.healthtech-flow__branch {
+  position: relative;
+  height: 3.75rem;
+}
+
+.healthtech-flow__branch::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 1.9rem;
+  border-left: 2px solid #998bd1;
+}
+
+.healthtech-flow__branch::after {
+  content: "";
+  position: absolute;
+  top: 1.9rem;
+  left: 12.5%;
+  width: 37.5%;
+  height: 1.85rem;
+  border-top: 2px solid #998bd1;
+  border-left: 2px solid #998bd1;
+}
+
+.healthtech-flow__steps {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  list-style: none;
+}
+
+.healthtech-flow__steps li {
+  position: relative;
+  min-height: 9.5rem;
+  padding: 0.8rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 0.75rem;
+  background: #f2f1f8;
+  font-size: clamp(0.85rem, 1.12vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.healthtech-flow__steps li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: -1.05rem;
+  transform: translateY(-50%);
+  color: #998bd1;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.healthtech-flow__number {
+  color: #6254c1;
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  font-weight: 650;
+  line-height: 1;
+}
+
+.healthtech-analysis {
+  margin-top: clamp(5rem, 8vw, 8rem);
+  padding-bottom: 3rem;
+}
+
+.healthtech-analysis__content {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.healthtech-analysis h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 2.6vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.healthtech-analysis__screens {
+  margin: 2rem 0 3.5rem;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.75rem clamp(1.5rem, 2.5vw, 3rem);
+  color: #b4b4b4;
+  font-size: clamp(1rem, 1.4vw, 1.45rem);
+  line-height: 1.3;
+}
+
+.healthtech-analysis__screens button {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.healthtech-analysis__screens button:hover {
+  color: #5b55c8;
+}
+
+.healthtech-analysis__screens button:focus-visible,
+.healthtech-analysis__arrow:focus-visible {
+  outline: 2px solid #5b55c8;
+  outline-offset: 4px;
+}
+
+.healthtech-analysis__screens .is-current {
+  color: #5b55c8;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.healthtech-analysis__panel[hidden] {
+  display: none;
+}
+
+.healthtech-analysis h3 {
+  margin: 0 0 2rem;
+  font-size: clamp(1.5rem, 1.95vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.healthtech-analysis__review {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(13rem, 0.85fr);
+  align-items: start;
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.healthtech-analysis__image-link {
+  display: block;
+  min-width: 0;
+  cursor: zoom-in;
+}
+
+.healthtech-analysis__image-link:focus-visible {
+  outline: 3px solid #5b55c8;
+  outline-offset: 4px;
+}
+
+.healthtech-analysis__image-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #c8c8c8;
+}
+
+.healthtech-analysis__findings {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.6rem;
+  list-style: none;
+  counter-reset: finding;
+}
+
+.healthtech-analysis__findings li {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.75rem;
+  color: #5b55c8;
+  font-size: clamp(0.9rem, 1.1vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+  counter-increment: finding;
+}
+
+.healthtech-analysis__findings li::before {
+  content: counter(finding);
+  width: 1.6rem;
+  height: 1.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #5b55c8;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.healthtech-analysis__conclusion {
+  max-width: 55rem;
+  margin-top: 5rem;
+}
+
+.healthtech-analysis__conclusion p {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.9vw, 2rem);
+  line-height: 1.45;
+}
+
+.healthtech-analysis__navigation {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.healthtech-analysis__arrow {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #5b55c8;
+  font: inherit;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.healthtech-analysis__arrow:hover:not(:disabled) {
+  color: #39349b;
+}
+
+.healthtech-analysis__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (max-width: 980px) {
+  .healthtech-hero,
+  .healthtech-section,
+  .healthtech-flow,
+  .healthtech-analysis {
+    grid-template-columns: minmax(12rem, 0.7fr) minmax(0, 1.6fr);
+    gap: 2rem;
+  }
+
+  .healthtech-flow { grid-template-columns: 1fr; }
+  .healthtech-flow__content { grid-column: 1; max-width: none; }
+
+  .healthtech-analysis { grid-template-columns: 1fr; }
+  .healthtech-analysis__content { grid-column: 1; }
+  .healthtech-analysis__review { grid-template-columns: 1fr; }
+  .healthtech-analysis__findings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  .healthtech-page {
+    width: calc(100% - 1rem);
+    margin: 0.5rem auto 0;
+    padding: 1.5rem;
+    border-radius: 1rem;
+  }
+
+  .healthtech-hero,
+  .healthtech-section,
+  .healthtech-flow,
+  .healthtech-analysis {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .healthtech-section { min-height: 0; margin-top: 4rem; }
+  .healthtech-section__index { position: static; flex-direction: row; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+  .healthtech-section__index span { display: none; }
+  .healthtech-section__content > p + h2 { margin-top: 2rem; }
+  .healthtech-section__more { margin-top: 2rem; }
+
+  .healthtech-flow { margin-top: 4rem; padding-bottom: 1rem; }
+  .healthtech-flow__content { grid-column: 1; }
+  .healthtech-flow__diagram { margin-top: 2rem; }
+  .healthtech-flow__sources { gap: 0.75rem; }
+  .healthtech-flow__source { min-height: 6.25rem; padding: 0.5rem; }
+  .healthtech-flow__source strong { font-size: 0.9rem; }
+  .healthtech-flow__source span { font-size: 0.7rem; }
+  .healthtech-flow__booking { width: 75%; }
+  .healthtech-flow__branch { height: 2rem; border-left: 2px solid #998bd1; width: 0; margin: 0 auto; }
+  .healthtech-flow__branch::before,
+  .healthtech-flow__branch::after { display: none; }
+  .healthtech-flow__steps { grid-template-columns: 1fr; gap: 1.4rem; }
+  .healthtech-flow__steps li { min-height: 4.5rem; flex-direction: row; gap: 1rem; font-size: 1rem; }
+  .healthtech-flow__steps li span:last-child br { display: none; }
+  .healthtech-flow__steps li:not(:last-child)::after { content: "↓"; top: auto; right: 50%; bottom: -1.25rem; transform: translateX(50%); font-size: 1.2rem; }
+  .healthtech-flow__number { font-size: 1.75rem; }
+
+  .healthtech-analysis { margin-top: 4rem; padding-bottom: 1rem; }
+  .healthtech-analysis__screens { flex-wrap: nowrap; gap: 1.5rem; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .healthtech-analysis__screens::-webkit-scrollbar { display: none; }
+  .healthtech-analysis h3 { margin-bottom: 1.5rem; }
+  .healthtech-analysis__findings { grid-template-columns: 1fr; gap: 1.25rem; }
+  .healthtech-analysis__conclusion { margin-top: 3rem; }
+
+  .healthtech-hero__info { gap: 3rem; }
+  .healthtech-hero__description { max-width: 24rem; }
+  .healthtech-hero__image { border-radius: 0.75rem; }
+}

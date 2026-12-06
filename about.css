@@ -307,7 +307,11 @@ img { display: block; width: 100%; }
   .about-nav { gap: 28px; }
 
   .about-hero {
-    min-height: 530px;
+    display: grid;
+    height: 530px;
+    min-height: min-content;
+    /* Let the space below the intro shrink before the section grows. */
+    grid-template-rows: auto minmax(min-content, 1fr) minmax(12px, 70px);
     padding-top: 54px;
   }
 
@@ -318,10 +322,9 @@ img { display: block; width: 100%; }
   }
 
   .about-manifesto {
-    top: auto;
-    right: 0;
-    bottom: 70px;
-    left: 22%;
+    position: static;
+    align-self: end;
+    margin: 12px 0 0 22%;
   }
 
   .career {
@@ -373,15 +376,15 @@ img { display: block; width: 100%; }
   .about-nav a { font-size: 12px; }
 
   .about-hero {
-    min-height: 485px;
+    height: 485px;
+    grid-template-rows: auto minmax(min-content, 1fr) minmax(12px, 54px);
     padding-top: 44px;
   }
 
   .about-portrait { width: 64vw; }
 
   .about-manifesto {
-    bottom: 54px;
-    left: 16%;
+    margin-left: 16%;
     font-size: 17px;
   }
 
