@@ -3,9 +3,10 @@
 }
 
 .healthtech-page {
+  --case-gutter: clamp(2rem, 4vw, 3.25rem);
   width: min(100rem, calc(100% - 4rem));
   margin: 2rem auto 0;
-  padding: clamp(2rem, 4vw, 3.25rem);
+  padding: var(--case-gutter);
   border-radius: 1.25rem;
   background: #fff;
 }
@@ -13,7 +14,8 @@
 .healthtech-hero,
 .healthtech-section,
 .healthtech-flow,
-.healthtech-analysis {
+.healthtech-analysis,
+.healthtech-testing {
   display: grid;
   grid-template-columns: minmax(15rem, 0.68fr) minmax(0, 2fr);
   gap: clamp(2.5rem, 4.5vw, 5rem);
@@ -117,13 +119,27 @@
 
 .healthtech-section {
   min-height: 36rem;
-  margin-top: clamp(5rem, 8vw, 8rem);
   align-items: start;
 }
 
-.healthtech-section__index {
+.healthtech-case-nav {
   position: sticky;
   top: 3rem;
+  z-index: 1;
+  height: 0;
+  width: max-content;
+  margin-top: clamp(5rem, 8vw, 8rem);
+}
+
+.healthtech-case-nav:has(a:focus-visible) {
+  z-index: 3;
+}
+
+.healthtech-section > .healthtech-section__content {
+  grid-column: 2;
+}
+
+.healthtech-section__index {
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -545,11 +561,196 @@
   cursor: default;
 }
 
+.healthtech-result {
+  --stack-bottom-space: clamp(4rem, 7vw, 7rem);
+  --account-top-space: clamp(1.5rem, 3vw, 3rem);
+  --stage-top-padding: 1.5rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.68fr) minmax(0, 2fr);
+  column-gap: clamp(2.5rem, 4.5vw, 5rem);
+  margin-top: clamp(5rem, 8vw, 8rem);
+  --result-bottom-space: 7rem;
+  padding-bottom: var(--result-bottom-space);
+  scroll-margin-top: 2rem;
+}
+
+.healthtech-result::before {
+  content: "";
+  position: absolute;
+  top: 27rem;
+  bottom: 0;
+  left: calc(-1 * var(--case-gutter));
+  right: calc(-1 * var(--case-gutter));
+  background: #dfe8fa;
+}
+
+.healthtech-result__content {
+  --card-overlap: clamp(4rem, 10vw, 11rem);
+  --card-right-gutter: clamp(1.5rem, 5vw, 5rem);
+  --result-stack-width: 59rem;
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  min-width: 0;
+}
+
+.healthtech-result__stack {
+  position: relative;
+  display: grid;
+  isolation: isolate;
+  width: min(calc(100% + var(--card-overlap)), var(--result-stack-width));
+  margin: clamp(4rem, 6vw, 6rem) 0 0 calc(-1 * var(--card-overlap));
+  padding: 0 var(--card-right-gutter) var(--stack-bottom-space) 0;
+  scroll-margin-top: 2rem;
+}
+
+.healthtech-result__card {
+  position: relative;
+  grid-area: 1 / 1;
+  align-self: start;
+  z-index: 1;
+  margin: 0;
+  padding: clamp(2rem, 3vw, 3rem);
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 1.5rem 2rem rgba(23, 39, 67, 0.14);
+  transform: translate(11%, 3rem) rotate(5deg) scale(0.96);
+  transform-origin: top center;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 650ms ease;
+  pointer-events: none;
+}
+
+.healthtech-result__card[data-front] {
+  z-index: 2;
+  box-shadow: 0 1.25rem 1.75rem rgba(23, 39, 67, 0.19);
+  transform: none;
+  pointer-events: auto;
+}
+
+.healthtech-result__image-link {
+  position: relative;
+  display: block;
+  max-height: min(62vh, 38rem);
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+
+.healthtech-result__image-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 6rem;
+  background: linear-gradient(transparent, rgba(255, 255, 255, 0.95));
+  pointer-events: none;
+}
+
+.healthtech-result__card.is-expanded .healthtech-result__image-link,
+.healthtech-result__account.is-expanded .healthtech-result__image-link { max-height: none; }
+
+.healthtech-result__card.is-expanded .healthtech-result__image-link::after,
+.healthtech-result__account.is-expanded .healthtech-result__image-link::after { display: none; }
+
+.healthtech-result__image-link:focus-visible,
+.healthtech-result__switch:focus-visible,
+.healthtech-result__expand:focus-visible {
+  outline: 2px solid #5b55c8;
+  outline-offset: 4px;
+}
+
+.healthtech-result__image-link img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+.healthtech-result__expand {
+  display: block;
+  margin: 1.25rem auto 0;
+  padding: 0.35rem 0.5rem;
+  border: 0;
+  background: transparent;
+  color: #5b55c8;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.healthtech-result__account,
+.healthtech-stages__card {
+  padding: clamp(2rem, 3vw, 3rem);
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 1.25rem 1.75rem rgba(23, 39, 67, 0.19);
+}
+
+.healthtech-result__account {
+  position: relative;
+  width: min(calc(100% + var(--card-overlap) - var(--card-right-gutter)), calc(var(--result-stack-width) - var(--card-right-gutter)));
+  margin: var(--account-top-space) 0 0 calc(-1 * var(--card-overlap));
+  scroll-margin-top: 2rem;
+}
+
+.healthtech-result__caption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 0.38fr);
+  align-items: end;
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+
+.healthtech-result__caption--account {
+  display: block;
+}
+
+.healthtech-result__caption h2 {
+  max-width: 44rem;
+  margin: 0;
+  color: #5b55c8;
+  font-size: clamp(1.75rem, 2.45vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.healthtech-result__caption p {
+  max-width: 42rem;
+  margin: 1.5rem 0 0;
+  font-size: clamp(1rem, 1.18vw, 1.125rem);
+  line-height: 1.55;
+}
+
+.healthtech-result__switch {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  margin-bottom: 0.25rem;
+  font-size: clamp(0.9375rem, 1.12vw, 1.0625rem);
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .healthtech-result__card { transition: none; }
+}
+
 @media (max-width: 980px) {
   .healthtech-hero,
   .healthtech-section,
   .healthtech-flow,
-  .healthtech-analysis {
+  .healthtech-analysis,
+  .healthtech-testing {
     grid-template-columns: minmax(12rem, 0.7fr) minmax(0, 1.6fr);
     gap: 2rem;
   }
@@ -561,26 +762,35 @@
   .healthtech-analysis__content { grid-column: 1; }
   .healthtech-analysis__review { grid-template-columns: 1fr; }
   .healthtech-analysis__findings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .healthtech-result { grid-template-columns: 1fr; }
+  .healthtech-result__content { --card-overlap: 0rem; --card-right-gutter: 1.5rem; grid-column: 1; }
+  .healthtech-result__stack { margin-top: 2rem; }
+  .healthtech-result::before { top: 14rem; }
 }
 
 @media (max-width: 700px) {
   .healthtech-page {
+    --case-gutter: 1.5rem;
     width: calc(100% - 1rem);
     margin: 0.5rem auto 0;
-    padding: 1.5rem;
+    padding: var(--case-gutter);
     border-radius: 1rem;
   }
 
   .healthtech-hero,
   .healthtech-section,
   .healthtech-flow,
-  .healthtech-analysis {
+  .healthtech-analysis,
+  .healthtech-testing {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
 
-  .healthtech-section { min-height: 0; margin-top: 4rem; }
-  .healthtech-section__index { position: static; flex-direction: row; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+  .healthtech-section { min-height: 0; }
+  .healthtech-section > .healthtech-section__content { grid-column: 1; }
+  .healthtech-case-nav { position: static; height: auto; width: auto; margin: 4rem 0 1.5rem; }
+  .healthtech-section__index { flex-direction: row; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
   .healthtech-section__index span { display: none; }
   .healthtech-section__content > p + h2 { margin-top: 2rem; }
   .healthtech-section__more { margin-top: 2rem; }
@@ -603,13 +813,322 @@
   .healthtech-flow__number { font-size: 1.75rem; }
 
   .healthtech-analysis { margin-top: 4rem; padding-bottom: 1rem; }
-  .healthtech-analysis__screens { flex-wrap: nowrap; gap: 1.5rem; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
-  .healthtech-analysis__screens::-webkit-scrollbar { display: none; }
+  .healthtech-analysis__screens {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 0.5rem;
+    margin: 1.5rem 0 2rem;
+    font-size: 0.9375rem;
+  }
+
+  .healthtech-analysis__screens button {
+    min-height: 44px;
+    padding: 0.4rem 0.5rem;
+    border: 1px solid #e1dcef;
+    border-radius: 0.625rem;
+    color: #514a63;
+  }
+
+  .healthtech-analysis__screens .is-current {
+    border-color: #5b55c8;
+    background: #efedfa;
+    color: #4942a6;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
   .healthtech-analysis h3 { margin-bottom: 1.5rem; }
   .healthtech-analysis__findings { grid-template-columns: 1fr; gap: 1.25rem; }
+  .healthtech-analysis__findings li {
+    font-size: 0.85rem;
+    line-height: 1.38;
+  }
   .healthtech-analysis__conclusion { margin-top: 3rem; }
+  .healthtech-analysis .healthtech-analysis__navigation { display: none; }
 
-  .healthtech-hero__info { gap: 3rem; }
+  .healthtech-result { margin-top: 4rem; --result-bottom-space: 4rem; }
+  .healthtech-result__stack,
+  .healthtech-result__account {
+    width: 96%;
+    margin-inline: auto;
+  }
+
+  .healthtech-result__stack { padding-right: 0; }
+  .healthtech-result__card:not([data-front]) { display: none; }
+
+  .healthtech-result__card:not(.is-expanded) .healthtech-result__image-link,
+  .healthtech-result__account:not(.is-expanded) .healthtech-result__image-link {
+    max-height: min(52vh, 29rem);
+  }
+
+  .healthtech-result__content .healthtech-result__caption {
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .healthtech-result__content .healthtech-result__caption h2 {
+    font-size: clamp(1.375rem, 4.5vw, 1.625rem);
+  }
+
+  .healthtech-result__content .healthtech-result__caption p,
+  .healthtech-result__content .healthtech-result__expand {
+    font-size: 0.9375rem;
+  }
+  .healthtech-result__content .healthtech-result__switch {
+    min-height: 44px;
+    font-size: 0.8125rem;
+  }
+
+  .healthtech-result__card,
+  .healthtech-result__account,
+  .healthtech-stages__card { padding: 1rem; }
+  .healthtech-result__caption { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2rem; }
+  .healthtech-result__caption h2 { font-size: clamp(1.5rem, 5vw, 1.875rem); }
+  .healthtech-result__caption h2 br { display: none; }
+  .healthtech-result__caption p { margin-top: 1.25rem; }
+
+  .healthtech-hero__info,
+  .healthtech-hero__summary {
+    display: contents;
+  }
+
+  .healthtech-hero__back,
+  .healthtech-hero__category {
+    justify-self: start;
+    grid-column: 1;
+  }
+
+  .healthtech-hero__back { grid-row: 1; }
+  .healthtech-hero__category { grid-row: 2; }
+  .healthtech-hero__image { grid-row: 3; }
+  .healthtech-hero h1 { grid-row: 4; }
+  .healthtech-hero__description { grid-row: 5; }
+  .healthtech-hero__meta { grid-row: 6; }
   .healthtech-hero__description { max-width: 24rem; }
   .healthtech-hero__image { border-radius: 0.75rem; }
+}
+
+body:has(.healthtech-lightbox[open]) {
+  overflow: hidden;
+}
+
+.healthtech-lightbox {
+  width: min(94vw, 100rem);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.healthtech-lightbox::backdrop {
+  background: rgb(12 17 28 / 82%);
+}
+
+.healthtech-lightbox__scroll {
+  max-height: 84dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 0.5rem;
+}
+
+.healthtech-lightbox img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.healthtech-lightbox button {
+  position: absolute;
+  z-index: 1;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #171d29;
+  color: #fff;
+  cursor: pointer;
+}
+
+.healthtech-lightbox button::before,
+.healthtech-lightbox button::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 1rem;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.healthtech-lightbox button::after {
+  transform: rotate(-45deg);
+}
+
+
+.healthtech-stages {
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
+  grid-column: 1 / -1;
+  min-width: 0;
+  --stage-top-space: calc(var(--stack-bottom-space) + var(--account-top-space));
+  padding-top: calc(var(--stage-top-space) - var(--stage-top-padding));
+  scroll-margin-top: 2rem;
+}
+
+.healthtech-stages::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--stage-top-space) + clamp(4rem, 11vw, 12rem))
+    calc(-1 * var(--case-gutter)) calc(-1 * var(--result-bottom-space));
+  background: #fff;
+}
+
+.healthtech-stages__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(81%, 47rem);
+  gap: clamp(1rem, 3vw, 2.5rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  --stage-edge: clamp(1.25rem, 3vw, 2.75rem);
+  padding: var(--stage-top-padding) var(--stage-edge) 3.75rem;
+  scroll-padding-inline: var(--stage-edge);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--stage-edge), #000 calc(100% - var(--stage-edge)), transparent);
+}
+
+@media (any-pointer: fine) {
+  .healthtech-stages__track,
+  .healthtech-stages__track a {
+    cursor: grab;
+  }
+}
+
+.healthtech-stages__track.is-dragging {
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.healthtech-stages__track.is-dragging,
+.healthtech-stages__track.is-dragging a {
+  cursor: grabbing;
+}
+
+.healthtech-stages__card {
+  scroll-snap-align: start;
+  min-width: 0;
+  margin: 0;
+}
+
+.healthtech-stages__image.healthtech-result__image-link {
+  max-height: none;
+}
+
+.healthtech-stages__image::after {
+  display: none;
+}
+
+.healthtech-stages__card .healthtech-result__caption h2 br {
+  display: initial;
+}
+
+.healthtech-testing {
+  margin-top: clamp(2rem, 4vw, 4rem);
+  padding-bottom: clamp(3rem, 6vw, 6rem);
+  row-gap: 1.5rem;
+  scroll-margin-top: 2rem;
+}
+
+.healthtech-testing > * {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.healthtech-stages--testing {
+  padding-top: 0;
+}
+
+.healthtech-stages--testing::before {
+  content: none;
+}
+
+.healthtech-stages--testing .healthtech-stages__track {
+  grid-auto-columns: min(81%, 35rem);
+  margin-inline: calc(-1 * var(--case-gutter));
+  padding: 2rem var(--case-gutter) 3.75rem;
+  scroll-padding-inline: var(--case-gutter);
+  mask-image: none;
+}
+
+.healthtech-stages--testing .healthtech-stages__card {
+  padding: 0;
+}
+
+@media (max-width: 700px) {
+  .healthtech-testing > * { grid-column: 1; }
+  .healthtech-stages--testing .healthtech-stages__track {
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    scroll-padding-inline: 1rem;
+  }
+}
+
+.healthtech-gallery {
+  --gallery-gap: clamp(0.75rem, 1.7vw, 1.5rem);
+  display: grid;
+  gap: var(--gallery-gap);
+  scroll-margin-top: 2rem;
+}
+
+.healthtech-gallery__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.056fr) minmax(0, 0.905fr);
+  gap: var(--gallery-gap);
+}
+
+.healthtech-gallery__row + .healthtech-gallery__row {
+  grid-template-columns: minmax(0, 1178fr) minmax(0, 1815fr);
+}
+
+.healthtech-gallery__image {
+  display: block;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.healthtech-gallery__image:focus-visible {
+  outline: 2px solid #5b55c8;
+  outline-offset: 3px;
+}
+
+.healthtech-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 700px) {
+  .healthtech-gallery__row,
+  .healthtech-gallery__row + .healthtech-gallery__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+.healthtech-result__content,
+.healthtech-stages,
+.healthtech-analysis__image-link,
+.healthtech-gallery {
+  position: relative;
+  z-index: 2;
 }
