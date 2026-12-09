@@ -112,27 +112,6 @@ if (resultStack) {
   showResultVersion(location.hash === '#accessible-version' ? 'accessible' : 'standard');
 }
 
-const lightbox = document.querySelector('.healthtech-lightbox');
-
-if (lightbox && typeof lightbox.showModal === 'function') {
-  const fullImage = lightbox.querySelector('img');
-  const scrollArea = lightbox.querySelector('.healthtech-lightbox__scroll');
-
-  document.querySelectorAll('.healthtech-analysis__image-link, .healthtech-result__image-link, .healthtech-gallery__image').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      event.preventDefault();
-      fullImage.alt = link.querySelector('img').alt;
-      fullImage.src = link.href;
-      lightbox.showModal();
-      scrollArea.scrollTop = 0;
-    });
-  });
-
-  lightbox.addEventListener('click', (event) => {
-    if (event.target === lightbox) lightbox.close();
-  });
-}
-
 document.querySelectorAll('.healthtech-stages').forEach((stages) => {
   const track = stages.querySelector('.healthtech-stages__track');
   const previous = stages.querySelector('[data-stage-direction="-1"]');
@@ -191,25 +170,3 @@ document.querySelectorAll('.healthtech-stages').forEach((stages) => {
     updateStageArrows();
   }
 });
-
-const caseNav = document.querySelector('.healthtech-case-nav');
-
-if (caseNav) {
-  const links = [...caseNav.querySelectorAll('a[href^="#"]')];
-  const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
-
-  function updateCaseNav() {
-    const marker = caseNav.getBoundingClientRect().bottom + 32;
-    const current = sections.findLastIndex((section) => section.getBoundingClientRect().top <= marker);
-    links.forEach((link, index) => {
-      const active = index === Math.max(0, current);
-      link.classList.toggle('is-current', active);
-      if (active) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-  }
-
-  window.addEventListener('scroll', updateCaseNav, { passive: true });
-  window.addEventListener('resize', updateCaseNav);
-  updateCaseNav();
-}

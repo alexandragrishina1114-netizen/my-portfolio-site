@@ -1,0 +1,158 @@
+.case-hero-shell {
+  --case-unit: 1rem;
+  --case-columns: minmax(calc(15 * var(--case-unit)), 0.68fr) minmax(0, 2fr);
+  --case-column-gap: clamp(calc(2.5 * var(--case-unit)), 4.5vw, calc(5 * var(--case-unit)));
+  --case-gutter: clamp(calc(2 * var(--case-unit)), 4vw, calc(3.25 * var(--case-unit)));
+  width: min(calc(100 * var(--case-unit)), calc(100% - 4 * var(--case-unit)));
+  margin: calc(2 * var(--case-unit)) auto 0;
+  padding: var(--case-gutter);
+  border-radius: calc(1.25 * var(--case-unit));
+  background: #fff;
+}
+
+/* The Webflow case scales its root font size for the legacy sections. */
+.branding-hero-shell {
+  --case-unit: 16px;
+  box-sizing: border-box;
+  color: #353535;
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+.case-hero {
+  display: grid;
+  grid-template-columns: var(--case-columns);
+  gap: var(--case-column-gap);
+  align-items: stretch;
+}
+
+.case-hero__info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: calc(5 * var(--case-unit));
+}
+
+.case-hero__back {
+  width: fit-content;
+  padding: calc(0.7 * var(--case-unit)) calc(0.95 * var(--case-unit));
+  border: 1px solid #d8d8d8;
+  border-radius: 999px;
+  color: #373737;
+  font-size: calc(0.9 * var(--case-unit));
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.case-hero__back:hover,
+.case-hero__back:focus-visible {
+  border-color: #5b55c8;
+  color: #5b55c8;
+}
+
+.case-hero__back:focus-visible {
+  outline: 2px solid #5b55c8;
+  outline-offset: 3px;
+}
+
+.case-hero__category,
+.case-hero__description,
+.case-hero__meta,
+.case-hero__meta dt,
+.case-hero__meta dd {
+  margin: 0;
+}
+
+.case-hero__category {
+  color: #5b55c8;
+  font-size: calc(0.8 * var(--case-unit));
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.case-hero h1 {
+  margin: var(--case-unit) 0 0;
+  font-size: clamp(calc(1.8 * var(--case-unit)), 2.35vw, calc(2.8 * var(--case-unit)));
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.case-hero__description {
+  max-width: calc(19 * var(--case-unit));
+  margin-top: calc(0.9 * var(--case-unit));
+  color: #a5a5a5;
+  font-size: calc(1.05 * var(--case-unit));
+  line-height: 1.25;
+}
+
+.case-hero__meta {
+  margin-top: calc(1.5 * var(--case-unit));
+  padding-top: calc(1.4 * var(--case-unit));
+  display: grid;
+  gap: calc(1.1 * var(--case-unit));
+  border-top: 1px solid #bfbfbf;
+}
+
+.case-hero__meta dt {
+  margin-bottom: calc(0.2 * var(--case-unit));
+  color: #5b55c8;
+  font-size: calc(0.72 * var(--case-unit));
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.case-hero__meta dd {
+  color: #a5a5a5;
+  font-size: var(--case-unit);
+  line-height: 1.3;
+}
+
+.case-hero__image {
+  align-self: center;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--case-unit);
+}
+
+@media (max-width: 980px) {
+  .case-hero-shell {
+    --case-columns: minmax(calc(12 * var(--case-unit)), 0.7fr) minmax(0, 1.6fr);
+    --case-column-gap: calc(2 * var(--case-unit));
+  }
+}
+
+@media (max-width: 700px) {
+  .case-hero-shell {
+    --case-columns: 1fr;
+    --case-column-gap: calc(1.5 * var(--case-unit));
+    --case-gutter: calc(1.5 * var(--case-unit));
+    width: calc(100% - var(--case-unit));
+    margin: calc(0.5 * var(--case-unit)) auto 0;
+    padding: var(--case-gutter);
+    border-radius: var(--case-unit);
+  }
+
+  .case-hero__info,
+  .case-hero__summary {
+    display: contents;
+  }
+
+  .case-hero__back,
+  .case-hero__category {
+    justify-self: start;
+    grid-column: 1;
+  }
+
+  .case-hero__back { grid-row: 1; }
+  .case-hero__category { grid-row: 2; }
+  .case-hero__image { grid-row: 3; }
+  .case-hero h1 { grid-row: 4; }
+  .case-hero__description { grid-row: 5; }
+  .case-hero__meta { grid-row: 6; }
+  .case-hero__description { max-width: calc(24 * var(--case-unit)); }
+  .case-hero__image { border-radius: calc(0.75 * var(--case-unit)); }
+}

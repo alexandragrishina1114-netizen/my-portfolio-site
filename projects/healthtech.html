@@ -9,7 +9,10 @@
   <link rel="icon" href="../6a6e5d98c50ccf20801c5069.png" type="image/png" sizes="32x32">
   <link rel="stylesheet" href="../home-redesign.css">
   <link rel="stylesheet" href="../shared-footer.css">
-  <link rel="stylesheet" href="case-healthtech.css?v=21">
+  <link rel="stylesheet" href="case-hero.css">
+  <link rel="stylesheet" href="case-section.css?v=2">
+  <link rel="stylesheet" href="case-healthtech.css?v=24">
+  <link rel="stylesheet" href="case-lightbox.css">
 </head>
 <body class="healthtech-case">
   <header class="portfolio-header">
@@ -21,26 +24,26 @@
     </nav>
   </header>
 
-  <main class="healthtech-page">
-    <article class="healthtech-hero" aria-labelledby="case-title">
-      <div class="healthtech-hero__info">
-        <a class="healthtech-hero__back" href="../index.html#projects">коллекция проектов</a>
-        <div class="healthtech-hero__summary">
-          <p class="healthtech-hero__category">[ UX/UI · HealthTech ]</p>
+  <main class="case-hero-shell">
+    <article class="case-hero" aria-labelledby="case-title">
+      <div class="case-hero__info">
+        <a class="case-hero__back" href="../index.html#projects">коллекция проектов</a>
+        <div class="case-hero__summary">
+          <p class="case-hero__category">[ UX/UI · HealthTech ]</p>
           <h1 id="case-title">Редизайн интерфейса записи к врачу</h1>
-          <p class="healthtech-hero__description">Концепция обновления медицинского портала Санкт-Петербурга</p>
-          <dl class="healthtech-hero__meta">
+          <p class="case-hero__description">Концепция обновления медицинского портала Санкт-Петербурга</p>
+          <dl class="case-hero__meta">
             <div><dt>моя роль</dt><dd>UX/UI дизайнер</dd></div>
             <div><dt>год</dt><dd>2026</dd></div>
             <div><dt>формат</dt><dd>pet project</dd></div>
           </dl>
         </div>
       </div>
-      <img class="healthtech-hero__image" src="../healthtech-cover.png" alt="Концепция интерфейса медицинского портала Санкт-Петербурга" width="1784" height="1335" fetchpriority="high">
+      <img class="case-hero__image" src="../healthtech-cover.png" alt="Концепция интерфейса медицинского портала Санкт-Петербурга" width="1784" height="1335" fetchpriority="high">
     </article>
 
-    <div class="healthtech-case-nav">
-      <nav class="healthtech-section__index" aria-label="Разделы кейса">
+    <div class="healthtech-case-nav" data-case-nav>
+      <nav class="case-section-nav" aria-label="Разделы кейса">
         <a class="is-current" aria-current="location" href="#problem-goal">проблема и цель</a>
         <a href="#user-flow">user flow</a>
         <a href="#analysis">анализ</a>
@@ -49,8 +52,8 @@
     </div>
 
     <section class="healthtech-section" id="problem-goal" aria-labelledby="problem-title">
-      <div class="healthtech-section__content">
-        <p class="healthtech-section__eyebrow">[ проблема и цель ]</p>
+      <div class="case-section-content">
+        <p class="case-section-eyebrow">[ проблема и цель ]</p>
         <h2 id="problem-title">Проблема</h2>
         <p>Поводом для редизайна стал опыт близкого мне человека, столкнувшегося с трудностями при использовании портала «Здоровье Петербуржца».</p>
 
@@ -73,7 +76,7 @@
 
     <section class="healthtech-flow" id="user-flow" aria-labelledby="user-flow-title">
       <div class="healthtech-flow__content">
-        <p class="healthtech-section__eyebrow">[ user flow ]</p>
+        <p class="case-section-eyebrow">[ user flow ]</p>
         <h2 id="user-flow-title">Сценарий записи к врачу</h2>
         <p class="healthtech-flow__intro">Запись к врачу доступна с главной страницы и из личного кабинета.</p>
 
@@ -105,7 +108,7 @@
 
     <section class="healthtech-analysis" id="analysis" aria-labelledby="analysis-title">
       <div class="healthtech-analysis__content">
-      <p class="healthtech-section__eyebrow">[ анализ ]</p>
+      <p class="case-section-eyebrow">[ анализ ]</p>
       <h2 id="analysis-title">Анализ текущего интерфейса</h2>
 
       <div class="healthtech-analysis__screens" role="tablist" aria-label="Экраны текущего интерфейса">
@@ -120,7 +123,7 @@
       <div class="healthtech-analysis__panel" id="analysis-panel-home" role="tabpanel" aria-labelledby="analysis-tab-home">
       <h3>Главная страница портала</h3>
       <div class="healthtech-analysis__review">
-        <a class="healthtech-analysis__image-link" href="healthtech-current-interface.png" aria-label="Открыть скриншот текущего интерфейса в полном размере">
+        <a data-case-lightbox class="healthtech-analysis__image-link" href="healthtech-current-interface.png" aria-label="Открыть скриншот текущего интерфейса в полном размере">
           <img src="healthtech-current-interface.png" alt="Текущий интерфейс портала «Здоровье Петербуржца» с шестью пронумерованными проблемами" width="1161" height="3402" loading="lazy">
         </a>
         <ul class="healthtech-analysis__findings" aria-label="Выявленные проблемы">
@@ -142,7 +145,7 @@
       <div class="healthtech-analysis__panel" id="analysis-panel-account" role="tabpanel" aria-labelledby="analysis-tab-account" hidden>
         <h3>Личный кабинет</h3>
         <div class="healthtech-analysis__review">
-          <a class="healthtech-analysis__image-link" href="healthtech-account-interface.png" aria-label="Открыть скриншот личного кабинета в полном размере">
+          <a data-case-lightbox class="healthtech-analysis__image-link" href="healthtech-account-interface.png" aria-label="Открыть скриншот личного кабинета в полном размере">
             <img src="healthtech-account-interface.png" alt="Текущий личный кабинет портала «Здоровье Петербуржца» с пятью пронумерованными проблемами" width="871" height="790" loading="lazy">
           </a>
           <ul class="healthtech-analysis__findings" aria-label="Выявленные проблемы личного кабинета">
@@ -162,7 +165,7 @@
 
       <div class="healthtech-analysis__panel" id="analysis-panel-step-one" role="tabpanel" aria-labelledby="analysis-tab-step-one" hidden>
         <div class="healthtech-analysis__review">
-          <a class="healthtech-analysis__image-link" href="healthtech-step-one-interface.png" aria-label="Открыть скриншот первого этапа записи в полном размере">
+          <a data-case-lightbox class="healthtech-analysis__image-link" href="healthtech-step-one-interface.png" aria-label="Открыть скриншот первого этапа записи в полном размере">
             <img src="healthtech-step-one-interface.png" alt="Первый этап записи к врачу с пятью пронумерованными проблемами интерфейса" width="871" height="1551" loading="lazy">
           </a>
           <ul class="healthtech-analysis__findings" aria-label="Выявленные проблемы первого этапа">
@@ -182,7 +185,7 @@
 
       <div class="healthtech-analysis__panel" id="analysis-panel-step-two" role="tabpanel" aria-labelledby="analysis-tab-step-two" hidden>
         <div class="healthtech-analysis__review">
-          <a class="healthtech-analysis__image-link" href="healthtech-step-two-interface.png" aria-label="Открыть скриншот второго этапа записи в полном размере">
+          <a data-case-lightbox class="healthtech-analysis__image-link" href="healthtech-step-two-interface.png" aria-label="Открыть скриншот второго этапа записи в полном размере">
             <img src="healthtech-step-two-interface.png" alt="Второй этап записи к врачу с тремя пронумерованными проблемами интерфейса" width="871" height="716" loading="lazy">
           </a>
           <ul class="healthtech-analysis__findings" aria-label="Выявленные проблемы второго этапа">
@@ -200,7 +203,7 @@
 
       <div class="healthtech-analysis__panel" id="analysis-panel-step-three" role="tabpanel" aria-labelledby="analysis-tab-step-three" hidden>
         <div class="healthtech-analysis__review">
-          <a class="healthtech-analysis__image-link" href="healthtech-step-three-interface.png" aria-label="Открыть скриншот третьего этапа записи в полном размере">
+          <a data-case-lightbox class="healthtech-analysis__image-link" href="healthtech-step-three-interface.png" aria-label="Открыть скриншот третьего этапа записи в полном размере">
             <img src="healthtech-step-three-interface.png" alt="Третий этап записи к врачу с четырьмя пронумерованными проблемами интерфейса" width="871" height="630" loading="lazy">
           </a>
           <ul class="healthtech-analysis__findings" aria-label="Выявленные проблемы третьего этапа">
@@ -219,7 +222,7 @@
 
       <div class="healthtech-analysis__panel" id="analysis-panel-step-four" role="tabpanel" aria-labelledby="analysis-tab-step-four" hidden>
         <div class="healthtech-analysis__review">
-          <a class="healthtech-analysis__image-link" href="healthtech-step-four-interface.png" aria-label="Открыть скриншот четвёртого этапа записи в полном размере">
+          <a data-case-lightbox class="healthtech-analysis__image-link" href="healthtech-step-four-interface.png" aria-label="Открыть скриншот четвёртого этапа записи в полном размере">
             <img src="healthtech-step-four-interface.png" alt="Четвёртый этап записи к врачу с тремя пронумерованными проблемами интерфейса" width="871" height="764" loading="lazy">
           </a>
           <ul class="healthtech-analysis__findings" aria-label="Выявленные проблемы четвёртого этапа">
@@ -244,10 +247,10 @@
 
     <section class="healthtech-result" id="result" aria-label="Обзор решения и результатов">
       <div class="healthtech-result__content">
-        <p class="healthtech-section__eyebrow">[ обзор решения и результатов ]</p>
+        <p class="case-section-eyebrow">[ обзор решения и результатов ]</p>
         <div class="healthtech-result__stack" id="accessible-version" data-result-stack>
           <figure class="healthtech-result__card" data-result-card="standard" data-front="true">
-            <a class="healthtech-result__image-link" href="healthtech-home-redesign.png" aria-label="Открыть макет главной страницы портала в полном размере">
+            <a data-case-lightbox class="healthtech-result__image-link" href="healthtech-home-redesign.png" aria-label="Открыть макет главной страницы портала в полном размере">
               <img src="healthtech-home-redesign.png" alt="Редизайн главной страницы портала «Здоровье Петербуржца»: быстрые действия, информационные разделы и новости" width="2880" height="7867" loading="lazy">
             </a>
             <button class="healthtech-result__expand" type="button" data-preview-toggle aria-expanded="false">Развернуть макет ↓</button>
@@ -260,7 +263,7 @@
             </figcaption>
           </figure>
           <figure class="healthtech-result__card" data-result-card="accessible" aria-hidden="true" inert>
-            <a class="healthtech-result__image-link" href="healthtech-home-accessible.png" aria-label="Открыть макет версии для слабовидящих в полном размере">
+            <a data-case-lightbox class="healthtech-result__image-link" href="healthtech-home-accessible.png" aria-label="Открыть макет версии для слабовидящих в полном размере">
               <img src="healthtech-home-accessible.png" alt="Версия главной страницы портала для слабовидящих: настройки размера шрифта, цветовой схемы и изображений, крупные контрастные элементы" width="2160" height="6288" loading="lazy">
             </a>
             <button class="healthtech-result__expand" type="button" data-preview-toggle aria-expanded="false">Развернуть макет ↓</button>
@@ -275,7 +278,7 @@
         </div>
 
         <figure class="healthtech-result__account" id="personal-account">
-          <a class="healthtech-result__image-link" href="healthtech-personal-account.png" aria-label="Открыть макет личного кабинета в полном размере">
+          <a data-case-lightbox class="healthtech-result__image-link" href="healthtech-personal-account.png" aria-label="Открыть макет личного кабинета в полном размере">
             <img src="healthtech-personal-account.png" alt="Редизайн личного кабинета портала «Здоровье Петербуржца»: ближайший приём, результаты анализов, быстрые действия, медицинские организации, чат с врачом и рекомендации" width="2160" height="2524" loading="lazy">
           </a>
           <button class="healthtech-result__expand" type="button" data-preview-toggle aria-expanded="false">Развернуть макет ↓</button>
@@ -290,7 +293,7 @@
       <section class="healthtech-stages" id="booking-redesign" aria-label="Этапы редизайна записи к врачу">
         <div class="healthtech-stages__track" id="booking-stage-track" tabindex="0" role="region" aria-label="Карточки этапов записи">
           <figure class="healthtech-stages__card">
-            <a class="healthtech-stages__image healthtech-result__image-link" href="healthtech-redesign-step-01.png" aria-label="Увеличить макет. Выбор организации">
+            <a data-case-lightbox class="healthtech-stages__image healthtech-result__image-link" href="healthtech-redesign-step-01.png" aria-label="Увеличить макет. Выбор организации">
               <img src="healthtech-redesign-step-01.png" alt="Выбор организации на этапе 1 записи к врачу" width="2160" height="1754" loading="lazy">
             </a>
             <figcaption class="healthtech-result__caption healthtech-result__caption--account">
@@ -299,7 +302,7 @@
             </figcaption>
           </figure>
           <figure class="healthtech-stages__card">
-            <a class="healthtech-stages__image healthtech-result__image-link" href="healthtech-redesign-step-02.png" aria-label="Увеличить макет. Выбор специальности">
+            <a data-case-lightbox class="healthtech-stages__image healthtech-result__image-link" href="healthtech-redesign-step-02.png" aria-label="Увеличить макет. Выбор специальности">
               <img src="healthtech-redesign-step-02.png" alt="Выбор специальности на этапе 2 записи к врачу" width="2160" height="1754" loading="lazy">
             </a>
             <figcaption class="healthtech-result__caption healthtech-result__caption--account">
@@ -308,7 +311,7 @@
             </figcaption>
           </figure>
           <figure class="healthtech-stages__card">
-            <a class="healthtech-stages__image healthtech-result__image-link" href="healthtech-redesign-step-03.png" aria-label="Увеличить макет. Выбор врача, даты и времени">
+            <a data-case-lightbox class="healthtech-stages__image healthtech-result__image-link" href="healthtech-redesign-step-03.png" aria-label="Увеличить макет. Выбор врача, даты и времени">
               <img src="healthtech-redesign-step-03.png" alt="Выбор врача, даты и времени на этапе 3 записи к врачу" width="2160" height="1754" loading="lazy">
             </a>
             <figcaption class="healthtech-result__caption healthtech-result__caption--account">
@@ -317,7 +320,7 @@
             </figcaption>
           </figure>
           <figure class="healthtech-stages__card">
-            <a class="healthtech-stages__image healthtech-result__image-link" href="healthtech-redesign-step-04.png" aria-label="Увеличить макет. Подтверждение записи">
+            <a data-case-lightbox class="healthtech-stages__image healthtech-result__image-link" href="healthtech-redesign-step-04.png" aria-label="Увеличить макет. Подтверждение записи">
               <img src="healthtech-redesign-step-04.png" alt="Подтверждение записи на этапе 4 записи к врачу" width="2160" height="1754" loading="lazy">
             </a>
             <figcaption class="healthtech-result__caption healthtech-result__caption--account">
@@ -333,43 +336,43 @@
       </section>
     </section>
     <section class="healthtech-testing" id="first-click-test" aria-labelledby="first-click-title">
-      <div class="healthtech-section__content">
+      <div class="case-section-content">
         <h2 id="first-click-title">Вход в сценарий записи к врачу</h2>
         <p>В тесте первого клика участвовали 7 человек. Шесть выбрали «Свободная запись к врачу», один — «Запись по направлению».</p>
       </div>
       <div class="healthtech-stages healthtech-stages--testing">
         <div class="healthtech-stages__track" id="first-click-track" tabindex="0" role="region" aria-label="Карты первого клика">
           <figure class="healthtech-stages__card">
-            <a class="healthtech-stages__image healthtech-result__image-link" href="healthtech-heat-map.png" aria-label="Увеличить. Тепловая карта">
+            <a data-case-lightbox class="healthtech-stages__image healthtech-result__image-link" href="healthtech-heat-map.png" aria-label="Увеличить. Тепловая карта">
               <img src="healthtech-heat-map.png" alt="Тепловая карта теста первого клика" width="2160" height="2527" loading="lazy">
             </a>
           </figure>
           <figure class="healthtech-stages__card">
-            <a class="healthtech-stages__image healthtech-result__image-link" href="healthtech-click-map.png" aria-label="Увеличить. Карта кликов">
+            <a data-case-lightbox class="healthtech-stages__image healthtech-result__image-link" href="healthtech-click-map.png" aria-label="Увеличить. Карта кликов">
               <img src="healthtech-click-map.png" alt="Карта кликов теста первого клика" width="2160" height="2529" loading="lazy">
             </a>
           </figure>
         </div>
       </div>
-      <div class="healthtech-section__content">
+      <div class="case-section-content">
         <h2>Вывод</h2>
         <p>В&nbsp;этом проекте я обновила интерфейс записи к&nbsp;врачу на&nbsp;портале «Здоровье Петербуржца». Я сохранила последовательность шагов и&nbsp;уделила основное внимание визуальной иерархии, читаемости и&nbsp;понятности выбора на&nbsp;каждом экране. Следующим этапом я&nbsp;бы проверила прохождение всей записи и&nbsp;отдельно протестировала читаемость интерфейса с&nbsp;людьми с&nbsp;ослабленным зрением.</p>
       </div>
     </section>
     <section class="healthtech-gallery" id="case-gallery" aria-label="Галерея макетов">
       <div class="healthtech-gallery__row">
-        <a class="healthtech-gallery__image" href="healthtech-gallery-accessible.png" aria-label="Увеличить изображение. Главная страница в режиме для слабовидящих">
+        <a data-case-lightbox class="healthtech-gallery__image" href="healthtech-gallery-accessible.png" aria-label="Увеличить изображение. Главная страница в режиме для слабовидящих">
           <img src="healthtech-gallery-accessible.png" width="1612" height="1526" alt="Главная страница в режиме для слабовидящих" loading="lazy">
         </a>
-        <a class="healthtech-gallery__image" href="healthtech-gallery-news.png" aria-label="Увеличить изображение. Новости и нижняя часть главной страницы">
+        <a data-case-lightbox class="healthtech-gallery__image" href="healthtech-gallery-news.png" aria-label="Увеличить изображение. Новости и нижняя часть главной страницы">
           <img src="healthtech-gallery-news.png" width="1841" height="2034" alt="Новости и нижняя часть главной страницы" loading="lazy">
         </a>
       </div>
       <div class="healthtech-gallery__row">
-        <a class="healthtech-gallery__image" href="healthtech-gallery-phone.png" aria-label="Увеличить изображение. Иконка «Здоровье Петербуржца» на экране телефона">
+        <a data-case-lightbox class="healthtech-gallery__image" href="healthtech-gallery-phone.png" aria-label="Увеличить изображение. Иконка «Здоровье Петербуржца» на экране телефона">
           <img src="healthtech-gallery-phone.png" width="1178" height="1487" alt="Иконка «Здоровье Петербуржца» на экране телефона" loading="lazy">
         </a>
-        <a class="healthtech-gallery__image" href="healthtech-gallery-booking.png" aria-label="Увеличить изображение. Экран выбора организации для записи к врачу">
+        <a data-case-lightbox class="healthtech-gallery__image" href="healthtech-gallery-booking.png" aria-label="Увеличить изображение. Экран выбора организации для записи к врачу">
           <img src="healthtech-gallery-booking.png" width="1815" height="1487" alt="Экран выбора организации для записи к врачу" loading="lazy">
         </a>
       </div>
@@ -381,14 +384,16 @@
     <a href="mailto:ya@sasha-grishina.ru">email</a>
     <a href="https://dprofile.ru/aleksandra0" target="_blank" rel="noreferrer">Archive</a>
   </footer>
-  <dialog class="healthtech-lightbox" aria-label="Просмотр макета">
+  <dialog class="case-lightbox" aria-label="Просмотр макета">
     <form method="dialog">
       <button type="submit" aria-label="Закрыть просмотр" autofocus></button>
     </form>
-    <div class="healthtech-lightbox__scroll">
+    <div class="case-lightbox__scroll">
       <img alt="">
     </div>
   </dialog>
-  <script src="case-healthtech.js?v=10" defer></script>
+  <script src="case-healthtech.js?v=12" defer></script>
+  <script src="case-lightbox.js" defer></script>
+  <script src="case-navigation.js?v=2" defer></script>
 </body>
 </html>

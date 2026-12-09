@@ -1,0 +1,74 @@
+body:has(.case-lightbox[open]) {
+  overflow: hidden;
+}
+
+.case-lightbox {
+  width: min(94vw, calc(100 * var(--lightbox-unit, 1rem)));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.case-lightbox::backdrop {
+  background: rgb(12 17 28 / 82%);
+}
+
+.case-lightbox__scroll {
+  max-height: 84dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: calc(0.5 * var(--lightbox-unit, 1rem));
+}
+
+.case-lightbox img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-lightbox button {
+  position: absolute;
+  z-index: 1;
+  top: calc(0.75 * var(--lightbox-unit, 1rem));
+  right: calc(0.75 * var(--lightbox-unit, 1rem));
+  width: calc(2.75 * var(--lightbox-unit, 1rem));
+  height: calc(2.75 * var(--lightbox-unit, 1rem));
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #171d29;
+  color: #fff;
+  cursor: pointer;
+}
+
+.case-lightbox button::before,
+.case-lightbox button::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: var(--lightbox-unit, 1rem);
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.case-lightbox button::after {
+  transform: rotate(-45deg);
+}
+
+.case-lightbox--photo {
+  --lightbox-unit: 16px;
+  width: fit-content;
+}
+
+.case-lightbox--photo img {
+  width: auto;
+  max-width: 94vw;
+  max-height: 84dvh;
+  object-fit: contain;
+}
