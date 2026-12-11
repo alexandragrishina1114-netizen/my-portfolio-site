@@ -1,5 +1,6 @@
 (function () {
   var root = document.documentElement;
+  var mobileLayout = window.matchMedia('(max-width: 767px)');
   var hero = document.querySelector('.og-hero');
   var stickySidebar = document.querySelector('.og-case-sidebar__sticky');
   var sections = Array.prototype.slice.call(document.querySelectorAll('[data-case-section]'));
@@ -28,7 +29,7 @@
   };
 
   var setActiveSection = function () {
-    var marker = window.innerHeight * 0.32;
+    var marker = mobileLayout.matches ? 64 : window.innerHeight * 0.32;
     var activeId = sections[0].id;
 
     sections.forEach(function (section) {
@@ -36,6 +37,10 @@
         activeId = section.id;
       }
     });
+
+    if (window.scrollY + window.innerHeight >= root.scrollHeight - 2) {
+      activeId = sections[sections.length - 1].id;
+    }
 
     navLinks.forEach(function (link) {
       var isActive = link.getAttribute('data-case-nav') === activeId;
