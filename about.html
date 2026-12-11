@@ -23,10 +23,10 @@
   <main>
     <section class="about-hero page-width" aria-label="Обо мне">
       <img class="about-portrait" src="about-assets/portrait.png" alt="Портрет Александры" width="538" height="538">
-      <p class="about-manifesto">Добро пожаловать в мой уголок интернета! Здесь я делюсь своими работами, экспериментами и идеями. Иногда незавершёнными, иногда несовершенными, но зато моими.</p>
+      <p class="about-manifesto">Добро пожаловать в мой уголок интернета!<br>Здесь я делюсь своими работами, экспериментами<br>и идеями. Иногда незавершёнными, иногда<br>несовершенными, но зато моими.</p>
     </section>
 
-    <section class="career page-width" aria-label="Опыт и образование">
+    <section class="career page-width" id="career" aria-label="Опыт и образование">
       <div class="career-tabs" role="tablist" aria-label="Опыт и образование">
         <button class="career-tab is-active" id="experience-tab" type="button" role="tab" aria-selected="true" aria-controls="experience-panel" data-panel="experience-panel">Experience</button>
         <button class="career-tab" id="education-tab" type="button" role="tab" aria-selected="false" aria-controls="education-panel" data-panel="education-panel">Education</button>
@@ -36,12 +36,33 @@
         <div class="career-panel is-active" id="experience-panel" role="tabpanel" aria-labelledby="experience-tab">
           <div class="career-row">
             <div><h2>ООО NAUKA</h2><p>designer</p></div><time>2024-2026</time>
+            <details class="career-details">
+              <summary>
+                <span class="career-details__open">подробнее</span>
+                <span class="career-details__close">свернуть</span>
+              </summary>
+              <p>Обновила брендбук компании и создала систему компонентов, стилей и шаблонов в Figma. Разработала визуальную систему конференции «Инфодень NAUKA 2025» для лендинга, презентаций спикеров и оформления сцены.</p>
+            </details>
           </div>
           <div class="career-row">
             <div><h2>СМ-Клиника</h2><p>designer</p></div><time>2023-2024</time>
+            <details class="career-details">
+              <summary>
+                <span class="career-details__open">подробнее</span>
+                <span class="career-details__close">свернуть</span>
+              </summary>
+              <p>Создавала лендинги, анимированные баннеры, наружную рекламу и полиграфию. Разработала фирменные элементы и графику для бренда «СМ-Подология».</p>
+            </details>
           </div>
           <div class="career-row">
             <div><h2>ООО Эталон Проект</h2><p>designer</p></div><time>2021-2023</time>
+            <details class="career-details">
+              <summary>
+                <span class="career-details__open">подробнее</span>
+                <span class="career-details__close">свернуть</span>
+              </summary>
+              <p>Проектировала презентации и визуализировала проектную информацию с помощью схем, планов и инфографики. Отрисовывала планы паркингов для сайта компании.</p>
+            </details>
           </div>
         </div>
 
@@ -50,7 +71,7 @@
             <div><h2>АНО ВО «ВХУТЕИН»</h2><p>Дизайн, бакалавр дизайна</p></div><time>2026</time>
           </div>
           <div class="career-row">
-            <div><h2>Академия реставрации и дизайна</h2><p>Дизайн, графический дизайнер</p></div><time>2023</time>
+            <div><h2>Академия реставрации и дизайна</h2><p>Дизайн, коммуникационный дизайнер</p></div><time>2023</time>
           </div>
         </div>
       </div>
