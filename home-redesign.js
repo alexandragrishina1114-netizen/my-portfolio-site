@@ -2,22 +2,49 @@ const directions = document.querySelectorAll(".direction");
 const directionsBlock = document.querySelector(".directions");
 const directionArrow = document.querySelector(".direction-arrow");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const sections = document.querySelectorAll(".project-group, .photo-section");
+let currentSection;
+
+function updateCurrentSection() {
+  const activationLine = Math.min(window.innerHeight * 0.35, 240);
+  let nextSection = sections[0];
+
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top > activationLine) break;
+    nextSection = section;
+  }
+
+  if (nextSection === currentSection) return;
+  currentSection?.classList.remove("is-current");
+  currentSection = nextSection;
+  currentSection.classList.add("is-current");
+
+  for (const direction of directions) {
+    if (direction.dataset.target === currentSection.id) {
+      direction.setAttribute("aria-current", "location");
+    } else {
+      direction.removeAttribute("aria-current");
+    }
+  }
+}
+
+window.addEventListener("scroll", updateCurrentSection, { passive: true });
+window.addEventListener("resize", updateCurrentSection);
+updateCurrentSection();
 
 directions.forEach((direction) => {
   direction.addEventListener("click", () => {
     const target = document.getElementById(direction.dataset.target);
     if (!target) return;
 
-    const isWeb = direction.textContent.trim().startsWith("Web");
+    const isUx = target.id === "projects-ux";
 
-    directions.forEach((item) => item.classList.remove("is-active"));
-    direction.classList.add("is-active");
-    directionsBlock?.classList.toggle("has-active", isWeb);
+    directionsBlock?.classList.toggle("has-active", isUx);
 
     if (directionArrow) {
       directionArrow.classList.remove("is-drawing");
       void directionArrow.getBoundingClientRect();
-      if (isWeb) directionArrow.classList.add("is-drawing");
+      if (isUx) directionArrow.classList.add("is-drawing");
     }
 
     window.setTimeout(() => {
@@ -25,6 +52,29 @@ directions.forEach((direction) => {
         behavior: prefersReducedMotion.matches ? "auto" : "smooth",
         block: "start",
       });
-    }, prefersReducedMotion.matches || !isWeb ? 0 : 900);
+    }, prefersReducedMotion.matches || !isUx ? 0 : 900);
   });
+});
+
+const imageViewer = document.querySelector(".image-viewer");
+const fullImage = imageViewer.querySelector("img");
+let imageTrigger;
+
+document.querySelectorAll("[data-view-image]").forEach((trigger) => {
+  trigger.addEventListener("click", (event) => {
+    event.preventDefault();
+    const thumbnail = trigger.querySelector("img");
+    fullImage.src = trigger.href || thumbnail.currentSrc || thumbnail.src;
+    fullImage.alt = thumbnail.alt;
+    imageTrigger = trigger;
+    imageViewer.showModal();
+  });
+});
+
+imageViewer.addEventListener("click", (event) => {
+  if (event.target === imageViewer) imageViewer.close();
+});
+
+imageViewer.addEventListener("close", () => {
+  imageTrigger?.focus({ preventScroll: true });
 });

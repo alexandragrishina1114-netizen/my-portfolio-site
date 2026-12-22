@@ -24,14 +24,14 @@
   <main id="top">
     <section class="intro page-width" id="about" aria-label="Обо мне">
       <img class="intro-photo" src="home-portrait.png" alt="Саша в горах" width="540" height="540">
-      <p class="intro-copy">Привет! Меня зовут Саша,<br>я занимаюсь брендингом · UX/UI · анимацией<br>фотографией. Люблю находить порядок в сложном,<br>добавлять ясность и делать вещи красивее</p>
+      <p class="intro-copy">Привет, я Саша, UX/UI дизайнер.<br>Нахожу порядок в сложном, добавляю ясность<br>и делаю вещи красивее.</p>
 
       <div class="directions" aria-label="Направления дизайна">
         <span class="directions-label">Designer</span>
         <div class="directions-list">
-          <button class="direction" type="button" data-target="case-graphic">Graphic,</button>
-          <button class="direction" type="button" data-target="case-web">Web,</button>
-          <button class="direction" type="button" data-target="case-multidisciplinary">Multidisciplinary</button>
+          <button class="direction" type="button" data-target="projects-ux">UX/UI,</button>
+          <button class="direction" type="button" data-target="projects-branding">Branding,</button>
+          <button class="direction" type="button" data-target="projects-multidisciplinary">Multidisciplinary</button>
         </div>
         <svg class="direction-arrow" viewBox="0 0 390 340" aria-hidden="true" focusable="false">
           <path class="direction-arrow-line" d="M8 24 C124 3 251 12 326 75 C385 125 377 223 315 296"></path>
@@ -40,91 +40,130 @@
       </div>
     </section>
 
-    <section class="projects page-width" id="projects" aria-label="Проекты">
-      <article class="project-card project-card--featured project-card--healthtech" aria-labelledby="healthtech-title">
-        <a class="project-card-link" href="projects/healthtech.html" aria-label="Открыть кейс Редизайн интерфейса записи к врачу">
-          <span class="case-button">смотреть кейс</span>
-          <div class="project-copy project-copy--detailed">
-            <p class="project-kicker">[ UX/UI · HealthTech ]</p>
-            <h2 id="healthtech-title">Редизайн интерфейса записи к врачу</h2>
-            <p class="project-description">Концепция обновления медицинского портала Санкт-Петербурга</p>
-            <dl class="project-details">
-              <div><dt>моя роль</dt><dd>UX/UI дизайнер</dd></div>
-              <div><dt>год</dt><dd>2026</dd></div>
-              <div><dt>инструменты</dt><dd>Figma, User Flow, UI Kit, AI Tools</dd></div>
-            </dl>
-          </div>
-          <img class="project-image" src="healthtech-cover.png" alt="Концепция интерфейса медицинского портала Санкт-Петербурга" width="1784" height="1335" loading="lazy">
-        </a>
-      </article>
+    <div class="projects" id="projects">
+      <section class="project-group" id="projects-ux" aria-labelledby="heading-ux">
+        <h2 class="section-title page-width" id="heading-ux">UX/UI</h2>
+        <div class="project-row project-row--scroll" role="region" aria-label="Горизонтальный ряд UX/UI" tabindex="0">
+          <article class="project-card project-card--wide project-card--healthtech" aria-labelledby="healthtech-title">
+            <a class="project-card-link" href="projects/healthtech.html" aria-label="Открыть кейс «Редизайн интерфейса»">
+              <img class="project-image" src="home-assets/healthtech-appointment.png" alt="Экран записи к врачу на портале «Здоровье Петербуржца»" width="1815" height="1487" loading="lazy">
+              <div class="project-copy">
+                <p class="project-kicker">[ UX/UI · HealthTech ]</p>
+                <h3 id="healthtech-title">Редизайн интерфейса</h3>
+                <p class="project-description">Концепция записи к&nbsp;врачу</p>
+              </div>
+            </a>
+          </article>
 
-      <article class="project-card project-card--featured" id="case-web">
-        <a class="project-card-link" href="projects/open-gorod-new.html" aria-label="Открыть кейс Открытый город">
-          <span class="case-button">смотреть кейс</span>
-          <div class="project-copy project-copy--detailed">
-            <p class="project-kicker">[ B2C · TravelTech · UX/UI Design ]</p>
-            <h2>Открытый город</h2>
-            <p class="project-description">Редизайн сценария покупки<br>экскурсии в Особняк<br>Безобразовой</p>
-            <dl class="project-details">
-              <div><dt>моя роль</dt><dd>UX/UI дизайнер</dd></div>
-              <div><dt>год</dt><dd>2026</dd></div>
-              <div><dt>инструменты</dt><dd>Figma; Codex; Photoshop</dd></div>
-            </dl>
-          </div>
-          <img class="project-image" src="gallery-cover-01.webp" alt="Проект Открытый город" width="1280" height="958">
-        </a>
-      </article>
+          <article class="project-card project-card--wide" id="case-web">
+            <a class="project-card-link" href="projects/open-gorod-new.html" aria-label="Открыть кейс Открытый город">
+              <img class="project-image" src="gallery-cover-01.webp" alt="Проект Открытый город" width="1280" height="958" loading="lazy">
+              <div class="project-copy">
+                <p class="project-kicker">[ B2C · TravelTech · UX/UI Design ]</p>
+                <h3>Открытый город</h3>
+                <p class="project-description">Редизайн сценария покупки<br>экскурсии в&nbsp;Особняк<br>Безобразовой</p>
+              </div>
+            </a>
+          </article>
+          <article class="project-card project-card--wide" id="case-multidisciplinary">
+            <a class="project-card-link" href="projects/osobnyak-bezobrazovoy.html" aria-label="Открыть кейс Особняк Безобразовой">
+              <img class="project-image" src="osobnyak-cover.png" alt="Особняк Безобразовой — сайт на планшете" width="1789" height="1287" loading="lazy">
+              <div class="project-copy">
+                <p class="project-kicker">[ Web · Storytelling ]</p>
+                <h3>Особняк Безобразовой</h3>
+                <p class="project-description">Проект исследует историю, архитектуру и культурный контекст здания на Моховой 34 в Санкт-Петербурге</p>
+              </div>
+            </a>
+          </article>
+        </div>
+      </section>
 
-      <div class="projects-row projects-row--pair">
-        <article class="project-card project-card--small" id="case-graphic">
-          <a class="project-card-link" href="projects/branding.html" aria-label="Открыть кейс Открытый город">
-            <img class="project-image" src="gallery-cover-03.webp" alt="Проект Открытый город" width="1221" height="1280">
-            <div class="project-copy">
-              <p class="project-kicker">[ Branding event ]</p>
-              <h2>Инфoдень<br>Nauka 2025</h2>
-              <p class="project-description">Брендинг конференции<br>Инфoдень Nauka 2025<br>
-            </div>
-          </a>
-        </article>
+      <section class="project-group" id="projects-branding" aria-labelledby="heading-branding">
+        <h2 class="section-title page-width" id="heading-branding">Branding</h2>
+        <div class="project-row project-row--scroll" role="region" aria-label="Горизонтальный ряд Branding" tabindex="0">
+          <article class="project-card project-card--small">
+            <a class="project-card-link" href="projects/fanzine.html" aria-label="Открыть кейс Fanzine">
+              <img class="project-image" src="fanzine-handheld.jpg" alt="Технический разворот фанзина в руках" width="1600" height="2000" loading="lazy">
+              <div class="project-copy">
+                <p class="project-kicker">[ Print Design ]</p>
+                <h3>Fanzine</h3>
+                <p class="project-description">Фанзин переток</p>
+              </div>
+            </a>
+          </article>
 
-        <article class="project-card project-card--medium" id="case-multidisciplinary">
-          <a class="project-card-link" href="projects/osobnyak-bezobrazovoy.html" aria-label="Открыть кейс Особняк Безобразовой">
-            <img class="project-image" src="osobnyak-cover.png" alt="Особняк Безобразовой — сайт на планшете" width="1789" height="1287">
-            <div class="project-copy">
-              <p class="project-kicker">[ Web · Storytelling ]</p>
-              <h2>Особняк Безобразовой</h2>
-              <p class="project-description">Проект исследует историю, архитектуру<br>и культурный контекст здания на Моховой 34<br>в Санкт-Петербурге<br></p>
-            </div>
-          </a>
-        </article>
+          <article class="project-card project-card--featured project-card--brandbook">
+            <a class="project-card-link" href="projects/brendbook.html" aria-label="Открыть кейс Брендбук Nauka">
+              <span class="case-button">смотреть кейс</span>
+              <div class="project-copy project-copy--detailed">
+                <p class="project-kicker">[ Brending ]</p>
+                <h3>Брендбук Nauka</h3>
+                <p class="project-description">Редизайн брендбука</p>
+                <dl class="project-details">
+                  <div><dt>моя роль</dt><dd>коммуникационный дизайнер</dd></div>
+                  <div><dt>год</dt><dd>2026</dd></div>
+                </dl>
+              </div>
+              <img class="project-image" src="nauka-brandbook-handheld.jpg" alt="Разворот брендбука Nauka в руках" width="1684" height="934" loading="lazy">
+            </a>
+          </article>
+
+          <article class="project-card project-card--small" id="case-graphic">
+            <a class="project-card-link" href="projects/branding.html" aria-label="Открыть кейс Инфодень Nauka 2025">
+              <img class="project-image" src="gallery-cover-03.webp" alt="Афиша конференции Инфодень Nauka 2025" width="1221" height="1280" loading="lazy">
+              <div class="project-copy">
+                <p class="project-kicker">[ Branding event ]</p>
+                <h3>Инфодень<br>Nauka 2025</h3>
+                <p class="project-description">Брендинг конференции<br>Инфодень Nauka 2025</p>
+              </div>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <section class="project-group page-width" id="projects-multidisciplinary" aria-labelledby="heading-multidisciplinary">
+        <h2 class="section-title" id="heading-multidisciplinary">Multidisciplinary</h2>
+        <div class="multidisciplinary-grid">
+          <article class="project-card project-card--preview">
+            <a class="project-card-link" href="home-assets/showreel.png" data-view-image aria-haspopup="dialog">
+              <img class="project-image" src="home-assets/showreel.png" alt="Обложка Showreel 2026" width="1167" height="745" loading="lazy">
+              <div class="project-copy">
+                <p class="project-kicker">[ Motion design ]</p>
+                <h3>Showreel</h3>
+                <p class="project-description">Showreel (цифровое<br>портфолио)</p>
+              </div>
+            </a>
+          </article>
+          <article class="project-card project-card--preview">
+            <a class="project-card-link" href="home-assets/3d-model.png" data-view-image aria-haspopup="dialog">
+              <img class="project-image" src="home-assets/3d-model.png" alt="Трёхмерная модель фасада здания" width="791" height="504" loading="lazy">
+              <div class="project-copy">
+                <p class="project-kicker">[ 3D ]</p>
+                <h3>3D model</h3>
+                <p class="project-description">Blender 3d</p>
+              </div>
+            </a>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <section class="photo-section" aria-labelledby="heading-photo">
+      <h2 class="section-title page-width" id="heading-photo">Photo</h2>
+      <div class="photo-gallery">
+        <button class="photo-card photo-card--kaliningrad" type="button" data-view-image aria-haspopup="dialog" aria-label="Увеличить фото: Калининград">
+          <img src="home-assets/kaliningrad.jpg" alt="Под мостом в Калининграде" width="560" height="747" loading="lazy">
+        </button>
+        <button class="photo-card photo-card--street-art" type="button" data-view-image aria-haspopup="dialog" aria-label="Увеличить фото: стрит-арт">
+          <img src="home-assets/street-art.jpg" alt="Окно со стикерами" width="560" height="747" loading="lazy">
+        </button>
+        <button class="photo-card photo-card--petersburg" type="button" data-view-image aria-haspopup="dialog" aria-label="Увеличить фото: Санкт-Петербург">
+          <img src="home-assets/saint-petersburg.jpg" alt="Ночная улица Санкт-Петербурга" width="551" height="747" loading="lazy">
+        </button>
+        <button class="photo-card photo-card--venice" type="button" data-view-image aria-haspopup="dialog" aria-label="Увеличить фото: Венеция">
+          <img src="home-assets/venice.jpg" alt="Плакат на стене в Венеции" width="560" height="747" loading="lazy">
+        </button>
       </div>
-
-      <article class="project-card project-card--featured project-card--brandbook">
-        <a class="project-card-link" href="projects/brendbook.html" aria-label="Открыть кейс Открытый город">
-          <span class="case-button">смотреть кейс</span>
-          <div class="project-copy project-copy--detailed">
-            <p class="project-kicker">[ Brending ]</p>
-            <h2>Брендбук Nauka</h2>
-            <p class="project-description">Редизайн брендбука<br>
-            <dl class="project-details">
-              <div><dt>моя роль</dt><dd>коммуникационный дизайнер</dd></div>
-              <div><dt>год</dt><dd>2026</dd></div>
-            </dl>
-          </div>
-          <img class="project-image" src="nauka-brandbook-handheld.jpg" alt="Разворот брендбука Nauka в руках" width="1684" height="934">
-        </a>
-      </article>
-
-      <article class="project-card project-card--small project-card--last">
-        <a class="project-card-link" href="projects/fanzine.html" aria-label="Открыть кейс Открытый город">
-          <img class="project-image" src="fanzine-handheld.jpg" alt="Технический разворот фанзина в руках" width="1600" height="2000">
-          <div class="project-copy">
-            <p class="project-kicker">[ Print Design ]</p>
-            <h2>Fanzine</h2>
-            <p class="project-description">Фанзин переток</p>
-          </div>
-        </a>
-      </article>
     </section>
   </main>
 
@@ -133,6 +172,13 @@
   <a href="mailto:ya@sasha-grishina.ru">email</a>
   <a href="https://dprofile.ru/aleksandra0" target="_blank" rel="noreferrer">Archive</a>
 </footer>
+
+  <dialog class="image-viewer" aria-label="Просмотр изображения">
+    <form method="dialog">
+      <button class="image-viewer-close" type="submit" aria-label="Закрыть" autofocus>×</button>
+    </form>
+    <img alt="">
+  </dialog>
 
   <script src="home-redesign.js"></script>
 </body>
