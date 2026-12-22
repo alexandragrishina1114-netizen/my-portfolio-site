@@ -58,14 +58,26 @@ directions.forEach((direction) => {
 
 const imageViewer = document.querySelector(".image-viewer");
 const fullImage = imageViewer.querySelector("img");
+const showreel = imageViewer.querySelector("video");
 let imageTrigger;
 
-document.querySelectorAll("[data-view-image]").forEach((trigger) => {
+document.querySelectorAll("[data-view-image], [data-view-video]").forEach((trigger) => {
   trigger.addEventListener("click", (event) => {
     event.preventDefault();
-    const thumbnail = trigger.querySelector("img");
-    fullImage.src = trigger.href || thumbnail.currentSrc || thumbnail.src;
-    fullImage.alt = thumbnail.alt;
+    const opensVideo = trigger.hasAttribute("data-view-video");
+    imageViewer.setAttribute("aria-label", opensVideo ? "Showreel" : "Просмотр изображения");
+    fullImage.hidden = opensVideo;
+    showreel.hidden = !opensVideo;
+
+    if (opensVideo) {
+      showreel.muted = true;
+      if (!showreel.hasAttribute("src")) showreel.src = trigger.href;
+    } else {
+      const thumbnail = trigger.querySelector("img");
+      fullImage.src = trigger.href || thumbnail.currentSrc || thumbnail.src;
+      fullImage.alt = thumbnail.alt;
+    }
+
     imageTrigger = trigger;
     imageViewer.showModal();
   });
@@ -76,5 +88,6 @@ imageViewer.addEventListener("click", (event) => {
 });
 
 imageViewer.addEventListener("close", () => {
+  if (!showreel.hidden) showreel.pause();
   imageTrigger?.focus({ preventScroll: true });
 });

@@ -533,13 +533,22 @@ html:has(.image-viewer[open]) { overflow: hidden; }
 .image-viewer[open] { display: grid; place-items: center; }
 .image-viewer::backdrop { background: rgb(0 0 0 / 90%); }
 
-.image-viewer img {
+.image-viewer img,
+.image-viewer video {
   width: auto;
   height: auto;
   max-height: calc(100dvh - 80px);
   border-radius: 10px;
   object-fit: contain;
 }
+
+.image-viewer video {
+  width: min(100%, 1120px);
+  aspect-ratio: 16 / 9;
+  background-color: #000;
+}
+
+.image-viewer [hidden] { display: none; }
 
 .image-viewer-close {
   position: absolute;
