@@ -377,7 +377,10 @@ img { display: block; max-width: 100%; }
 
 .project-card--brandbook { margin-top: 0; }
 
-.project-card--brandbook .project-image { object-position: center; }
+.project-card--featured.project-card--brandbook .project-image {
+  background-color: #000;
+  object-fit: contain;
+}
 
 .project-card--last {
   width: 525px;
